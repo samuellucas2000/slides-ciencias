@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Ciclo da Água - Parte 5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #4a90e2, #7b68ee);
+            min-height: 100vh;
+        }
+
+        .progress {
+            background: white;
+            height: 5px;
+            width: 55%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .slide-num {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #333;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #333;
+            font-size: 1.6em;
+            margin: 30px 0 15px;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .problema-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .problema-card {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #ef5350;
+            transition: 0.3s;
+        }
+
+        .problema-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(239, 83, 80, 0.3);
+        }
+
+        .problema-card h3 {
+            margin-top: 0;
+            color: #c62828;
+            font-size: 1.4em;
+        }
+
+        .problema-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .solucao-card {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #66bb6a;
+            margin: 20px 0;
+        }
+
+        .solucao-card h3 {
+            margin-top: 0;
+            color: #2e7d32;
+            font-size: 1.5em;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #1976d2;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box p {
+            margin: 0;
+            color: #856404;
+        }
+
+        .dica-box {
+            background: #f5f5f5;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 4px solid #4a90e2;
+        }
+
+        .dica-box strong {
+            color: #4a90e2;
+            font-size: 1.1em;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+            color: #666;
+        }
+
+        ul li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            font-size: 1.1em;
+            text-decoration: none;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn-back {
+            background: #ddd;
+            color: #555;
+        }
+
+        .btn-next {
+            background: white;
+            color: #4a90e2;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .problema-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>⚠️ Problemas e Soluções</h1>
+            <p>Ameaças ao ciclo da água e como ajudar</p>
+            <span class="slide-num">Slide 5 de 6</span>
+        </div>
+
+        <div class="card">
+            <h2>Ameaças ao Ciclo da Água</h2>
+            <p>
+                Infelizmente, as atividades humanas têm causado vários problemas pro ciclo da água. Esses problemas não afetam só a gente, mas todos os seres vivos do planeta. A boa notícia é que tem coisas que podemos fazer pra ajudar!
+            </p>
+            <p>
+                Vamos ver os principais problemas que tão afetando o ciclo hidrológico:
+            </p>
+
+            <div class="problema-grid">
+                <div class="problema-card">
+                    <div class="problema-icon">🏭</div>
+                    <h3>Poluição da Água</h3>
+                    <p>
+                        Indústrias, esgotos e lixo jogam substâncias tóxicas na água. Isso contamina rios, lagos e até água subterrânea. A água poluída pode causar doenças e matar animais e plantas aquáticas.
+                    </p>
+                </div>
+
+                <div class="problema-card">
+                    <div class="problema-icon">🌳</div>
+                    <h3>Desmatamento</h3>
+                    <p>
+                        Quando cortamos florestas, perdemos a transpiração das plantas. Isso diminui a umidade do ar e pode alterar o regime de chuvas de regiões inteiras. Menos árvores = menos chuva!
+                    </p>
+                </div>
+
+                <div class="problema-card">
+                    <div class="problema-icon">🏙️</div>
+                    <h3>Urbanização</h3>
+                    <p>
+                        Asfalto e concreto impedem a água de infiltrar no solo. Isso causa enchentes nas cidades e reduz a recarga dos aquíferos subterrâneos. A água escorre rápido demais e não consegue abastecer os reservatórios naturais.
+                    </p>
+                </div>
+
+                <div class="problema-card">
+                    <div class="problema-icon">🌡️</div>
+                    <h3>Mudanças Climáticas</h3>
+                    <p>
+                        O aquecimento global tá mudando os padrões de chuva no mundo todo. Alguns lugares sofrem com secas extremas, outros com tempestades muito fortes. O ciclo da água tá ficando mais imprevisível.
+                    </p>
+                </div>
+
+                <div class="problema-card">
+                    <div class="problema-icon">💧</div>
+                    <h3>Desperdício</h3>
+                    <p>
+                        Muita gente usa água demais sem necessidade. Banhos longos, torneiras abertas, vazamentos... tudo isso desperdiça um recurso que já é escasso em muitos lugares do mundo.
+                    </p>
+                </div>
+
+                <div class="problema-card">
+                    <div class="problema-icon">🚜</div>
+                    <h3>Agricultura Intensiva</h3>
+                    <p>
+                        Agrotóxicos contaminam a água. Além disso, algumas técnicas de irrigação gastam muita água e podem esgotar aquíferos. A agricultura usa cerca de 70% da água doce disponível no mundo!
+                    </p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Situação preocupante:</strong> Segundo a ONU, cerca de 2 bilhões de pessoas no mundo não têm acesso a água potável segura. E isso pode piorar se a gente não cuidar melhor dos recursos hídricos!</p>
+            </div>
+
+            <h3>Como Podemos Ajudar?</h3>
+            <p>
+                A boa notícia é que todo mundo pode fazer sua parte! Pequenas atitudes no dia a dia fazem diferença quando muita gente se junta. Veja algumas coisas que você pode fazer:
+            </p>
+
+            <div class="solucao-card">
+                <h3>💧 Economizar Água em Casa</h3>
+                <div class="dica-box">
+                    <strong>• Banho:</strong> Reduza o tempo do banho. Cada minuto a menos economiza até 6 litros de água!
+                </div>
+                <div class="dica-box">
+                    <strong>• Torneira:</strong> Feche a torneira ao escovar os dentes e ensaboar a louça. Parece pouco mas economiza muito!
+                </div>
+                <div class="dica-box">
+                    <strong>• Vazamentos:</strong> Conserte torneiras pingando. Uma torneira gotejando pode desperdiçar 45 litros por dia!
+                </div>
+                <div class="dica-box">
+                    <strong>• Reutilização:</strong> Use a água da máquina de lavar pra limpar quintal ou calçada.
+                </div>
+            </div>
+
+            <div class="solucao-card">
+                <h3>🌳 Preservar a Natureza</h3>
+                <ul>
+                    <li>Não jogue lixo em rios, lagos ou na rua (vai parar nos bueiros e rios!)</li>
+                    <li>Plante árvores quando possível - elas ajudam no ciclo da água</li>
+                    <li>Apoie projetos de preservação de florestas e nascentes</li>
+                    <li>Evite produtos que causam desmatamento</li>
+                </ul>
+            </div>
+
+            <div class="solucao-card">
+                <h3>♻️ Reduzir a Poluição</h3>
+                <ul>
+                    <li>Não jogue óleo de cozinha na pia (1 litro contamina 1 milhão de litros de água!)</li>
+                    <li>Use produtos de limpeza biodegradáveis</li>
+                    <li>Descarte corretamente pilhas, baterias e medicamentos</li>
+                    <li>Reduza o uso de plástico - muito acaba nos oceanos</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Tecnologias sustentáveis:</strong> Captação de água da chuva, tratamento de esgoto, sistemas de irrigação eficientes e dessalinização são algumas tecnologias que podem ajudar. Apoie e cobre dos governantes investimento nisso!</p>
+            </div>
+
+            <h3>Consciência é o Primeiro Passo</h3>
+            <p>
+                O mais importante é entender que a água é um recurso finito e precioso. Tudo que a gente faz pode afetar o ciclo da água de alguma forma. Quando mais pessoas entendem isso, mais fácil fica criar soluções coletivas.
+            </p>
+            <p>
+                Compartilhe o que você aprendeu com amigos e família! Quanto mais gente souber sobre a importância do ciclo da água, mais chances temos de proteger esse recurso essencial pra vida no planeta. 🌍
+            </p>
+        </div>
+
+        <div class="buttons">
+            <a href="PARTE4.html" class="btn btn-back">← Voltar</a>
+            <a href="PARTE6.html" class="btn btn-next">Próximo →</a>
+        </div>
+    </div>
+</body>
+</html>

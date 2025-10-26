@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Ciclo da Água - Parte 4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #4a90e2, #7b68ee);
+            min-height: 100vh;
+        }
+
+        .progress {
+            background: white;
+            height: 5px;
+            width: 44%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .slide-num {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #333;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #333;
+            font-size: 1.6em;
+            margin: 30px 0 15px;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .reservatorio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .reservatorio-card {
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #ddd;
+            transition: 0.3s;
+        }
+
+        .reservatorio-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+            border-color: #4a90e2;
+        }
+
+        .reservatorio-card h3 {
+            margin-top: 0;
+            font-size: 1.5em;
+            color: #4a90e2;
+        }
+
+        .percentage {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #4a90e2;
+            margin: 10px 0;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #1976d2;
+        }
+
+        .warning-box {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box p {
+            margin: 0;
+            color: #c62828;
+        }
+
+        .comparacao-box {
+            background: #f5f5f5;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 2px solid #ddd;
+        }
+
+        .bar-chart {
+            margin: 30px 0;
+        }
+
+        .bar-item {
+            margin-bottom: 20px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .bar-bg {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            background: linear-gradient(90deg, #4a90e2, #7b68ee);
+            height: 100%;
+            border-radius: 15px;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            padding-left: 15px;
+            color: white;
+            font-weight: bold;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+            color: #666;
+        }
+
+        ul li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            font-size: 1.1em;
+            text-decoration: none;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn-back {
+            background: #ddd;
+            color: #555;
+        }
+
+        .btn-next {
+            background: white;
+            color: #4a90e2;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .reservatorio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🌍 Reservatórios de Água</h1>
+            <p>Onde a água fica armazenada no planeta</p>
+            <span class="slide-num">Slide 4 de 6</span>
+        </div>
+
+        <div class="card">
+            <h2>Onde está a Água?</h2>
+            <p>
+                A água no nosso planeta não tá distribuída igual. Ela fica armazenada em diferentes lugares que a gente chama de "reservatórios". Cada reservatório guarda uma quantidade diferente de água e tem um papel importante no ciclo hidrológico.
+            </p>
+            <p>
+                A quantidade total de água na Terra é sempre a mesma - cerca de 1,4 bilhão de km³! Mas essa água tá espalhada de um jeito bem desigual. Vamos ver onde ela tá:
+            </p>
+
+            <div class="bar-chart">
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>Oceanos e Mares</span>
+                        <span>97%</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: 97%;">🌊 Água Salgada</div>
+                    </div>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>Geleiras e Calotas Polares</span>
+                        <span>2%</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: 68%;">🧊 Água Doce Congelada</div>
+                    </div>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>Água Subterrânea</span>
+                        <span>0,9%</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: 30%;">💧 Aquíferos</div>
+                    </div>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>Lagos, Rios e Pântanos</span>
+                        <span>0,03%</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: 10%;">🏞️ Água Superficial</div>
+                    </div>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>Atmosfera</span>
+                        <span>0,001%</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: 5%;">☁️ Vapor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reservatorio-grid">
+                <div class="reservatorio-card">
+                    <h3>🌊 Oceanos</h3>
+                    <div class="percentage">97%</div>
+                    <p>
+                        Os oceanos são de longe o maior reservatório de água do planeta. Mas tem um probleminha: essa água é salgada e não pode ser usada direto pra beber ou na agricultura. Mesmo assim, os oceanos são super importantes pro ciclo porque é de lá que vem a maior parte da água que evapora!
+                    </p>
+                </div>
+
+                <div class="reservatorio-card">
+                    <h3>🧊 Geleiras</h3>
+                    <div class="percentage">2%</div>
+                    <p>
+                        As geleiras e calotas polares (tipo na Antártida e Groenlândia) guardam quase toda a água doce do mundo! Mas tá tudo congelado, então não dá pra usar. Se todo esse gelo derretesse, o nível do mar subiria uns 70 metros! 😱
+                    </p>
+                </div>
+
+                <div class="reservatorio-card">
+                    <h3>💧 Água Subterrânea</h3>
+                    <div class="percentage">0,9%</div>
+                    <p>
+                        São os aquíferos - água que tá guardada embaixo da terra. Essa é a maior fonte de água doce líquida disponível! Muitas cidades usam poços pra pegar essa água. O problema é que ela demora muito tempo pra se renovar.
+                    </p>
+                </div>
+
+                <div class="reservatorio-card">
+                    <h3>🏞️ Rios e Lagos</h3>
+                    <div class="percentage">0,03%</div>
+                    <p>
+                        Parece pouco, mas é essa água que a gente mais usa no dia a dia! Rios e lagos são super importantes pra beber, irrigar plantações e gerar energia. Por isso é tão importante cuidar deles e não poluir!
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Curiosidade:</strong> Se toda a água do mundo coubesse em um balde de 100 litros, só 3 litros seriam água doce. Desses 3 litros, 2 estariam congelados e só 1 litro seria água doce líquida. E desse 1 litro, a maior parte tá embaixo da terra! A água de rios e lagos seria tipo umas gotinhas!</p>
+            </div>
+
+            <h3>Tempo de Renovação</h3>
+            <p>
+                Cada reservatório tem um tempo diferente pra água se renovar completamente. É tipo o tempo que ela demora pra "trocar" através do ciclo:
+            </p>
+
+            <div class="comparacao-box">
+                <ul>
+                    <li><strong>Atmosfera:</strong> 9 dias - a água evapora e cai como chuva </li>
+                    <li><strong>Rios:</strong> 2 a 3 semanas - a água tá sempre correndo pro mar</li>
+                    <li><strong>Lagos:</strong> 10 anos em média - depende do tamanho do lago</li>
+                    <li><strong>Aquíferos rasos:</strong> 100 a 200 anos - a infiltração é lenta</li>
+                    <li><strong>Aquíferos profundos:</strong> 10.000 anos ou mais! - água muito antiga</li>
+                    <li><strong>Geleiras:</strong> 20.000 a 100.000 anos - por isso são como "arquivos" da história</li>
+                    <li><strong>Oceanos:</strong> 3.000 anos - muita água pra circular!</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Problema importante:</strong> A água doce disponível pra gente usar é menos de 1% do total! E mesmo assim, muita gente no mundo não tem acesso a água limpa. Por isso é super importante economizar água e não poluir. A água que tem é a mesma pra todo mundo e pra sempre!</p>
+            </div>
+
+            <h3>Distribuição Desigual</h3>
+            <p>
+                Além de ter pouca água doce disponível, ela não tá distribuída de forma igual pelo mundo. Alguns lugares têm muita água (tipo o Brasil, que tem 12% da água doce do planeta!), enquanto outros sofrem com falta de água.
+            </p>
+            <p>
+                Por isso é importante entender o ciclo da água e os reservatórios. Sabendo como funciona, a gente pode tomar melhores decisões sobre como usar e preservar esse recurso tão precioso!
+            </p>
+        </div>
+
+        <div class="buttons">
+            <a href="PARTE3.html" class="btn btn-back">← Voltar</a>
+            <a href="PARTE5.html" class="btn btn-next">Próximo →</a>
+        </div>
+    </div>
+</body>
+</html>

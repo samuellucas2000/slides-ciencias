@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Ciclo da Água - Parte 3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #4a90e2, #7b68ee);
+            min-height: 100vh;
+        }
+
+        .progress {
+            background: white;
+            height: 5px;
+            width: 33%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .slide-num {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #333;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #333;
+            font-size: 1.6em;
+            margin: 30px 0 15px;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .estados-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 35px 0;
+        }
+
+        .estado-card {
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #ddd;
+            transition: 0.3s;
+        }
+
+        .estado-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+            border-color: #4a90e2;
+        }
+
+        .estado-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .estado-card h3 {
+            margin: 10px 0;
+            font-size: 1.4em;
+        }
+
+        .estado-card p {
+            font-size: 1em;
+            margin: 0;
+        }
+
+        .info-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #2e7d32;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box p {
+            margin: 0;
+            color: #856404;
+        }
+
+        .exemplo-box {
+            background: #f5f5f5;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 2px solid #ddd;
+        }
+
+        .exemplo-box h3 {
+            margin-top: 0;
+            color: #4a90e2;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+            color: #666;
+        }
+
+        ul li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            font-size: 1.1em;
+            text-decoration: none;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn-back {
+            background: #ddd;
+            color: #555;
+        }
+
+        .btn-next {
+            background: white;
+            color: #4a90e2;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .estados-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🧊 Estados da Água</h1>
+            <p>Sólido, líquido e gasoso</p>
+            <span class="slide-num">Slide 3 de 6</span>
+        </div>
+
+        <div class="card">
+            <h2>Os Três Estados Físicos</h2>
+            <p>
+                A água é uma das poucas substâncias que a gente encontra naturalmente nos três estados físicos no planeta Terra. Ela pode ser sólida (gelo), líquida (água) ou gasosa (vapor). E o legal é que ela tá sempre mudando de um estado pro outro no ciclo da água!
+            </p>
+            <p>
+                O que faz a água mudar de estado é principalmente a temperatura. Quando esquenta, ela passa de sólido pra líquido e depois pra gás. Quando esfria, faz o caminho contrário. Isso acontece o tempo todo na natureza.
+            </p>
+
+            <div class="estados-grid">
+                <div class="estado-card">
+                    <div class="estado-icon">🧊</div>
+                    <h3>Estado Sólido</h3>
+                    <p>Gelo, neve, granizo. Acontece quando a temperatura tá abaixo de 0°C</p>
+                </div>
+
+                <div class="estado-card">
+                    <div class="estado-icon">💧</div>
+                    <h3>Estado Líquido</h3>
+                    <p>Água que a gente bebe, rios, oceanos. Entre 0°C e 100°C</p>
+                </div>
+
+                <div class="estado-card">
+                    <div class="estado-icon">💨</div>
+                    <h3>Estado Gasoso</h3>
+                    <p>Vapor de água no ar. Acontece acima de 100°C ou por evaporação</p>
+                </div>
+            </div>
+
+            <h3>Mudanças de Estado</h3>
+            <p>
+                As mudanças de estado da água têm nomes específicos. É importante conhecer cada uma delas porque todas fazem parte do ciclo da água:
+            </p>
+
+            <div class="exemplo-box">
+                <h3>Fusão ❄️ → 💧</h3>
+                <p>É quando o gelo derrete e vira água líquida. Tipo quando você tira um cubo de gelo do freezer e deixa na mesa. Acontece a 0°C.</p>
+            </div>
+
+            <div class="exemplo-box">
+                <h3>Vaporização 💧 → 💨</h3>
+                <p>É quando a água líquida vira vapor. Pode acontecer de duas formas:</p>
+                <ul>
+                    <li><strong>Evaporação:</strong> acontece devagar, em qualquer temperatura (tipo roupa secando no varal)</li>
+                    <li><strong>Ebulição:</strong> acontece rápido, quando a água ferve a 100°C</li>
+                </ul>
+            </div>
+
+            <div class="exemplo-box">
+                <h3>Condensação 💨 → 💧</h3>
+                <p>É quando o vapor esfria e volta a ser líquido. É o que forma as nuvens no céu e também as gotinhas que aparecem do lado de fora de um copo gelado.</p>
+            </div>
+
+            <div class="exemplo-box">
+                <h3>Solidificação 💧 → ❄️</h3>
+                <p>É quando a água líquida congela e vira gelo. Acontece quando a temperatura cai abaixo de 0°C, tipo quando você faz gelo no freezer.</p>
+            </div>
+
+            <div class="exemplo-box">
+                <h3>Sublimação ❄️ → 💨</h3>
+                <p>É quando o gelo vira vapor direto, sem passar pelo estado líquido! Isso acontece com gelo seco e também com a neve em lugares muito frios e secos.</p>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Curiosidade:</strong> A água é praticamente a única substância que fica MAIS LEVE quando congela! Por isso o gelo flutua na água. Se não fosse assim, lagos e oceanos congelariam de baixo pra cima e a vida aquática seria impossível!</p>
+            </div>
+
+            <h3>No Ciclo da Água</h3>
+            <p>
+                Todas essas mudanças de estado acontecem o tempo todo no ciclo hidrológico:
+            </p>
+            <ul>
+                <li>A água dos oceanos <strong>evapora</strong> (líquido → gás)</li>
+                <li>O vapor sobe e <strong>condensa</strong> formando nuvens (gás → líquido)</li>
+                <li>A água cai como chuva ou <strong>solidifica</strong> em neve/granizo (líquido → sólido)</li>
+                <li>A neve pode <strong>derreter</strong> (sólido → líquido) ou <strong>sublimar</strong> (sólido → gás)</li>
+                <li>E o ciclo continua!</li>
+            </ul>
+
+            <div class="warning-box">
+                <p><strong>Atenção:</strong> A temperatura em que essas mudanças acontecem pode variar dependendo de outros fatores, como a pressão atmosférica e a presença de sal na água. Por exemplo, água salgada do mar congela numa temperatura mais baixa que água doce!</p>
+            </div>
+
+            <h3>Por que isso é importante?</h3>
+            <p>
+                Entender os estados da água é fundamental pra compreender o ciclo hidrológico. Essas mudanças constantes de estado são o que permite a água circular pelo planeta, distribuindo esse recurso vital por todas as regiões.
+            </p>
+            <p>
+                Sem essas transformações, a água ficaria presa em um único lugar e forma, e não haveria renovação dos recursos hídricos. É tipo uma máquina perfeita que a natureza criou pra garantir que a vida continue existindo!
+            </p>
+        </div>
+
+        <div class="buttons">
+            <a href="PARTE2.html" class="btn btn-back">← Voltar</a>
+            <a href="PARTE4.html" class="btn btn-next">Próximo →</a>
+        </div>
+    </div>
+</body>
+</html>

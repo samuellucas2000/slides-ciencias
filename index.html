@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Ciclo da Água</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #4a90e2, #7b68ee);
+            min-height: 100vh;
+        }
+
+        .progress {
+            background: white;
+            height: 5px;
+            width: 11%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .slide-num {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #333;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #1976d2;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .grid-item {
+            background: #f5f5f5;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+            border: 2px solid #e0e0e0;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+            border-color: #4a90e2;
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .grid-item h3 {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .grid-item p {
+            font-size: 0.95em;
+            margin: 0;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .btn {
+            background: white;
+            color: #4a90e2;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            text-decoration: none;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>💧 O Ciclo da Água</h1>
+            <p>A jornada da água pelo planeta</p>
+            <span class="slide-num">Slide 1 de 6</span>
+        </div>
+
+        <div class="card">
+            <h2>O que é o Ciclo da Água?</h2>
+            <p>
+                O ciclo da água é como a água viaja pelo nosso planeta. Ela vai dos oceanos para o céu, cai como chuva, e depois volta pro oceano de novo. Esse processo acontece o tempo todo e é super importante pra vida na Terra!
+            </p>
+            <p>
+                A água está sempre se movendo e mudando de forma. Ela pode ser líquida (como nos rios), sólida (gelo) ou gasosa (vapor). E a quantidade de água no planeta é sempre a mesma - a água que você toma hoje pode ter sido bebida pelos dinossauros milhões de anos atrás!
+            </p>
+
+            <div class="info-box">
+                <p><strong>Curiosidade</strong> 97% da água do mundo está nos oceanos (água salgada). Só 3% é água doce, e a maior parte tá congelada nas geleiras. Sobra muito pouco pros seres humanos usarem</p>
+            </div>
+
+            <h2 style="margin-top: 40px;">As Partes do Ciclo</h2>
+            <p>
+                O ciclo da água tem várias etapas diferentes. Cada uma é importante e todas trabalham juntas:
+            </p>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="icon">☀️</div>
+                    <h3>Evaporação</h3>
+                    <p>O sol esquenta a água dos rios e oceanos e ela vira vapor que sobe pro céu</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">🌿</div>
+                    <h3>Transpiração</h3>
+                    <p>As plantas soltam água pelas folhas, igual quando a gente sua</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">☁️</div>
+                    <h3>Condensação</h3>
+                    <p>O vapor esfria lá em cima e forma gotinhas que viram nuvens</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">🌧️</div>
+                    <h3>Precipitação</h3>
+                    <p>A água cai de volta como chuva, neve ou granizo</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">⛰️</div>
+                    <h3>Infiltração</h3>
+                    <p>A água entra no solo e forma reservas subterrâneas</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">🌊</div>
+                    <h3>Escoamento</h3>
+                    <p>A água escorre pelos rios até chegar de volta no oceano</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 40px;">Por que é importante?</h2>
+            <p>
+                O ciclo da água é essencial pra tudo! Sem ele não teria chuva pra regar as plantas, não teria água pra beber, e o clima seria totalmente diferente. Ele também ajuda a limpar a água naturalmente e distribui ela por todo o planeta.
+            </p>
+            <p>
+                Além disso, o ciclo da água é usado pra gerar energia elétrica nas hidrelétricas, ajuda na agricultura e mantém todos os ecossistemas funcionando. Por isso é super importante cuidar da água e não poluir!
+            </p>
+        </div>
+
+        <div class="btn-container">
+            <a href="PARTE2.html" class="btn">Próximo →</a>
+        </div>
+    </div>
+</body>
+</html>
